@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///C:/Users/3-2/Desktop/%EB%82%98%EB%88%97%EC%85%88%20%EB%AC%B8%EC%A0%9C.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재미있는 나눗셈 놀이</title>
+    <style>
+        /* 귀여운 폰트 및 배경 설정 */
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@700&display=swap');
+
+        body {
+            background-color: #f0faff;
+            font-family: 'Nanum Gothic', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 메인 컨테이너 (동그란 아웃라인) */
+        .quiz-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 8px solid #ffeb3b; /* 노란색 두꺼운 테두리 */
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #ff6f61;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* 점수판 */
+        .score-board {
+            background-color: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1976d2;
+            font-size: 18px;
+        }
+
+        /* 문제 표시 영역 */
+        .question-box {
+            font-size: 48px;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        /* 입력창 스타일 */
+        input {
+            width: 80px;
+            height: 60px;
+            font-size: 32px;
+            text-align: center;
+            border: 4px solid #b3e5fc;
+            border-radius: 20px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #03a9f4;
+        }
+
+        /* 버튼 스타일 */
+        button {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 20px;
+            background-color: #8bc34a;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px #689f38;
+            transition: 0.1s;
+        }
+
+        button:active {
+            box-shadow: 0 2px #689f38;
+            transform: translateY(3px);
+        }
+
+        /* 피드백 메시지 */
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+            height: 30px;
+            font-weight: bold;
+        }
+
+        .correct { color: #4caf50; }
+        .wrong { color: #f44336; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="score-board">내 점수: <span id="score">2</span>점</div>
+    <h1>나눗셈 박사님!</h1>
+    
+    <div class="question-box">
+        <span id="dividend">4</span> ÷ <span id="divisor">2</span> =
+    </div>
+
+    <input type="number" id="answerInput" placeholder="?" onkeypress="if(event.keyCode==13) checkAnswer()">
+    <br>
+    <button onclick="checkAnswer()">정답 확인!</button>
+
+    <div id="message" class="wrong">❌ 다시 풀어보세요!</div>
+</div>
+
+<script>
+    let score = 0;
+    let currentCorrectAnswer = 0;
+
+    // 문제 생성 함수
+    function generateQuestion() {
+        // 2~9단 사이의 숫자 랜덤 선택 (나누는 수)
+        const divisor = Math.floor(Math.random() * 8) + 2; 
+        // 1~9 사이의 몫 랜덤 선택
+        const quotient = Math.floor(Math.random() * 9) + 1;
+        // 나누어 떨어지게 하기 위해 곱셈으로 피제수(나눠지는 수) 결정
+        const dividend = divisor * quotient;
+
+        document.getElementById('dividend').innerText = dividend;
+        document.getElementById('divisor').innerText = divisor;
+        currentCorrectAnswer = quotient;
+
+        // 입력창 초기화
+        document.getElementById('answerInput').value = '';
+        document.getElementById('answerInput').focus();
+    }
+
+    // 정답 체크 함수
+    function checkAnswer() {
+        const userInput = document.getElementById('answerInput').value;
+        const messageElement = document.getElementById('message');
+
+        if (userInput == currentCorrectAnswer) {
+            // 맞혔을 때
+            messageElement.innerText = "🎉 정답입니다! 멋져요!";
+            messageElement.className = "correct";
+            
+            score++;
+            document.getElementById('score').innerText = score;
+
+            // 1초 뒤에 다음 문제 생성
+            setTimeout(() => {
+                messageElement.innerText = "";
+                generateQuestion();
+            }, 1000);
+
+        } else {
+            // 틀렸을 때
+            messageElement.innerText = "❌ 다시 풀어보세요!";
+            messageElement.className = "wrong";
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').focus();
+        }
+    }
+
+    // 처음 시작 시 문제 생성
+    generateQuestion();
+</script>
+
+
+</body></html>
